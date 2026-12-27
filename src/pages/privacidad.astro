@@ -1,0 +1,29 @@
+---
+import Base from '~/layouts/Base.astro';
+import { site } from '~/config/site';
+---
+<Base crumb="Privacidad" path="/privacidad/" title="Política de privacidad | Lic. Nathalia Andrada"
+  description="Qué datos trata este sitio, con qué finalidad y cómo ejercer tus derechos según la Ley 25.326 de Protección de Datos Personales.">
+  <article class="section legal">
+    <div class="wrap prose">
+      <nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li aria-current="page">Privacidad</li></ol></nav>
+      <h1>Política de privacidad</h1>
+      <p class="lead">Este sitio está pensado para que puedas informarte y escribir sin dejar rastros innecesarios.</p>
+      <h2>Responsable</h2>
+      <p>{site.name}, {site.offices[0].street}, {site.city}, {site.region}, Argentina. Contacto: WhatsApp {site.phone.display}.</p>
+      <h2>Qué datos trata el sitio</h2>
+      <ul>
+        <li><strong>Formulario de contacto.</strong> Arma un mensaje en tu propio dispositivo y abre WhatsApp. El sitio no recibe, guarda ni reenvía lo que escribís.</li>
+        <li><strong>Cookies y seguimiento.</strong> No usamos cookies, analítica ni píxeles publicitarios. El navegador guarda una marca temporal para no repetir la animación de inicio, que se borra al cerrar la pestaña.</li>
+        <li><strong>Registros técnicos.</strong> El proveedor de alojamiento puede registrar datos técnicos, como la dirección IP, por seguridad y funcionamiento.</li>
+        <li><strong>Mapas.</strong> Google Maps se carga solo si elegís mostrar un mapa. En ese caso Google recibe datos técnicos de tu conexión.</li>
+      </ul>
+      <h2>Cuando escribís por WhatsApp</h2>
+      <p>La conversación ocurre en WhatsApp, un servicio de Meta con sus propias condiciones, que puede implicar la transferencia de datos fuera de Argentina. Los datos que compartas se usan para responder tu consulta y coordinar turnos. Dar tus datos es voluntario; sin un medio de contacto no es posible responderte.</p>
+      <p>Te sugiero no enviar información clínica o sensible por mensaje. Eso tiene su lugar en la consulta, donde rige el secreto profesional.</p>
+      <h2>Tus derechos</h2>
+      <p>Podés pedir el acceso, la rectificación, la actualización o la supresión de tus datos escribiendo al contacto indicado arriba. El derecho de acceso es gratuito a intervalos no inferiores a seis meses, salvo que acredites un interés legítimo, conforme al artículo 14, inciso 3, de la Ley N° 25.326.</p>
+      <p class="notice">La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+    </div>
+  </article>
+</Base>

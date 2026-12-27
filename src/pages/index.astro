@@ -1,0 +1,158 @@
+---
+import { createHash } from 'node:crypto';
+import Base from '~/layouts/Base.astro';
+import Hero from '~/components/Hero.astro';
+import Portrait from '~/components/Portrait.astro';
+import ThreadArt from '~/components/ThreadArt.astro';
+import WhatsAppButton from '~/components/WhatsAppButton.astro';
+import Offices from '~/components/Offices.astro';
+import Faq from '~/components/Faq.astro';
+import Contact from '~/components/Contact.astro';
+import { axes, homeFaq, stages } from '~/lib/content';
+import { overpasses, shape, toPath } from '~/lib/thread';
+
+// Decide antes del primer pintado si corresponde la animación: una vez por visita y nunca con movimiento reducido.
+const gate = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!sessionStorage.getItem('hilo')){sessionStorage.setItem('hilo','1');document.documentElement.classList.add('intro')}}catch(e){}`;
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(gate).digest('base64')}`);
+
+const first = shape(axes[0]!.shape);
+const over = overpasses(first);
+const discs = {
+  enredo: { cx: 500, cy: 500, r: 330 }, nido: { cx: 520, cy: 610, r: 200 }, quiebre: { cx: 580, cy: 735, r: 220 },
+  distancia: { cx: 640, cy: 560, r: 270 }, cadena: { cx: 500, cy: 520, r: 260 }, horizonte: { cx: 740, cy: 380, r: 240 },
+} as Record<string, { cx: number; cy: number; r: number }>;
+---
+<Base
+  title="Psicóloga en Alta Gracia, Córdoba y online | Lic. Nathalia Andrada"
+  description="Lic. Nathalia Andrada, psicóloga (UNC) con 11 años de experiencia. Psicoanálisis y enfoque sistémico para adultos y parejas, en Alta Gracia y online."
+  path="/"
+  faq={homeFaq}
+>
+  <script is:inline slot="head" set:html={gate} />
+  <Hero />
+
+  <section class="intro-section section" aria-labelledby="presentacion">
+    <div class="wrap intro-grid">
+      <Portrait />
+      <div>
+        <h2 id="presentacion">Un espacio de escucha y encuentro.</h2>
+        <p class="lead">Soy Nathalia Andrada, Licenciada en Psicología por la Universidad Nacional de Córdoba. Hace 11 años acompaño procesos terapéuticos desde una perspectiva psicoanalítica, integrando aportes del enfoque sistémico.</p>
+        <dl class="facts">
+          <div><dt>Acompaño a</dt><dd>Adultos, principalmente mujeres, y parejas</dd></div>
+          <div><dt>Presencial</dt><dd>Alta Gracia, Córdoba</dd></div>
+          <div><dt>Online</dt><dd>Otras provincias y países hispanohablantes</dd></div>
+        </dl>
+        <div class="row-actions">
+          <WhatsAppButton label="Comenzar un proceso terapéutico" />
+          <a class="link" href="/sobre-mi/">Más sobre mí</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="axes section" id="mirada" aria-labelledby="mirada-title">
+    <div class="wrap">
+      <h2 id="mirada-title" class="display">Escuchar aquello que todavía no encuentra palabras.</h2>
+      <div class="axes-grid">
+        <div class="axes-stage">
+          <svg viewBox="0 0 1000 1000" data-axes-stage data-tone="0" aria-hidden="true" focusable="false">
+            <circle class="stage-disc" cx="500" cy="500" r="400" />
+            <path class="thread" data-thread d={toPath(first)} />
+            <path class="halo" data-halo d={over} />
+            <path class="thread-over" data-over d={over} />
+          </svg>
+        </div>
+        <ol class="axes-list">
+          {axes.map((a, i) => (
+            <li data-axis={a.shape} class:list={[i === 0 && 'is-active']}>
+              <ThreadArt name={a.shape} discs={[{ cx: 500, cy: 500, r: 400, tone: 'arena' }]} class="axis-art" />
+              <h3>{a.title}</h3>
+              <p>{a.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="stages section" aria-labelledby="etapas-title">
+    <div class="wrap">
+      <h2 id="etapas-title" class="display">Cada etapa de la vida trae sus propias preguntas.</h2>
+      <ul class="stage-grid">
+        {stages.map((s) => (
+          <li class={`stage stage-${s.tone}`}>
+            <ThreadArt name={s.shape} discs={[{ ...discs[s.shape]!, tone: 'arena' }]} />
+            <div>
+              <h3><a href={s.href}>{s.title}<span class="sr-only">. {s.more}</span></a></h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="fine">Estas situaciones no son diagnósticos. Son puntos de partida posibles para una conversación.</p>
+    </div>
+  </section>
+
+  <section class="motherhood section" aria-labelledby="maternidad-title">
+    <div class="wrap motherhood-grid">
+      <h2 id="maternidad-title" class="display">Entre lo que sos, lo que fuiste y lo que estás construyendo.</h2>
+      <ThreadArt name="nido" />
+      <div class="motherhood-text">
+        <p class="lead">Entre los 30 y los 45 suelen superponerse preguntas grandes: ser madre o no serlo, sostener una pareja o terminarla, seguir en un trabajo, volver a algo que quedó en pausa.</p>
+        <p>La maternidad puede traer amor y también cansancio, ambivalencia, extrañeza. Puede cambiar el cuerpo, el tiempo, la pareja y la imagen que tenías de vos. Nada de eso habla de una falla: habla de una transformación que necesita lugar para ser pensada.</p>
+        <p>Acompaño a mujeres que atraviesan estos movimientos, sin un ideal de madre, de pareja ni de mujer al que haya que llegar.</p>
+        <a class="link" href="/maternidad-y-transformaciones/">Leer sobre maternidad, identidad y deseo propio</a>
+      </div>
+      <ul class="themes" aria-label="Temas que suelen aparecer">
+        <li>Los cambios en la identidad</li>
+        <li>La pareja y la parentalidad</li>
+        <li>El deseo propio</li>
+        <li>La culpa y las exigencias</li>
+        <li>Las separaciones</li>
+        <li>Los proyectos personales</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="essay section" aria-labelledby="terapia-title">
+    <div class="wrap essay-grid">
+      <h2 id="terapia-title">Qué significa hacer terapia</h2>
+      <div class="essay-text">
+        <p class="essay-open">Para mí, hacer terapia significa poder analizarse. Hacer consciente aquello que permanece inconsciente. Acercarse al nudo de un síntoma, de un malestar pasajero o persistente.</p>
+        <p>Encontrar las palabras para nombrar eso que duele, que estremece el cuerpo y el alma.</p>
+        <p>Ese encuentro no sucede de la noche a la mañana. Requiere tiempo, paciencia y la posibilidad de cuestionar algunas certezas, juicios y creencias.</p>
+        <p>No se trata de encontrar respuestas rápidas para silenciar el malestar, sino de abrir un espacio donde sea posible escuchar aquello que insiste y construir una relación diferente con la propia historia.</p>
+      </div>
+    </div>
+    <figure class="quote wrap">
+      {/* Formulación cotejada: la citan así trabajos académicos (aacademica.org/000-044/796), Paidós p. 373. */}
+      <blockquote><p>¿Ha usted actuado en conformidad con el deseo que lo habita?</p></blockquote>
+      <figcaption>Jacques Lacan, <cite>El Seminario, Libro 7: La ética del psicoanálisis</cite> (1959-1960), Paidós, p. 373.</figcaption>
+    </figure>
+  </section>
+
+  <section class="modes section" aria-labelledby="modalidades-title">
+    <div class="wrap">
+      <h2 id="modalidades-title" class="display">Modalidades de atención</h2>
+      <div class="modes-grid">
+        <article>
+          <h3>Atención presencial</h3>
+          <p class="lead">Alta Gracia, Córdoba.</p>
+          <Offices />
+        </article>
+        <article class="mode-online">
+          <h3>Atención online</h3>
+          <p class="lead">Un espacio terapéutico desde cualquier lugar.</p>
+          <p>Atención para personas de distintas provincias argentinas y países hispanohablantes, según disponibilidad y viabilidad profesional.</p>
+          <WhatsAppButton label="Consultar por atención online" tone="light" message="Hola Nathalia, estuve viendo tu página y quisiera consultar por la atención psicológica online. ¿Podrías contarme sobre la disponibilidad de turnos?" />
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <Faq title="Preguntas frecuentes" items={homeFaq} />
+  <Contact />
+</Base>
+<script>
+  import '~/scripts/axes';
+</script>

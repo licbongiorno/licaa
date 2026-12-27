@@ -1,0 +1,11 @@
+---
+import { waLink } from '~/config/site';
+import Icon from './Icon.astro';
+interface Props { label?: string; message?: string; tone?: 'solid' | 'light' }
+const { label = 'Solicitar una consulta', message, tone = 'solid' } = Astro.props;
+---
+<a class:list={['btn', `btn-${tone}`]} href={waLink(message)} target="_blank" rel="noopener noreferrer">
+  <Icon name="whatsapp" />
+  <span>{label}</span>
+  <span class="sr-only"> (abre WhatsApp en una pestaña nueva)</span>
+</a>

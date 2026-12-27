@@ -1,0 +1,57 @@
+---
+import { Font } from 'astro:assets';
+import '~/styles/global.css';
+import Header from '~/components/Header.astro';
+import Footer from '~/components/Footer.astro';
+import Icon from '~/components/Icon.astro';
+import { site, waLink } from '~/config/site';
+import { absolute, pageGraph, type PageMeta } from '~/lib/schema';
+
+interface Props extends PageMeta { faq?: readonly { q: string; a: string }[]; noindex?: boolean }
+const { faq, noindex = false, ...meta } = Astro.props;
+const { title, description, path } = meta;
+// Las vistas previas de Vercel no deben indexarse.
+const preview = process.env.VERCEL_ENV !== undefined && process.env.VERCEL_ENV !== 'production';
+const url = absolute(path);
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex || preview ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta name="theme-color" content="#F7F4EF" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content={meta.kind === 'ProfilePage' ? 'profile' : 'website'} />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={absolute('/og.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lic. Nathalia Andrada, psicóloga en Alta Gracia, Córdoba, y online" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-serif" preload />
+    <Font cssVariable="--font-sans" preload />
+    <slot name="head" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(pageGraph(meta, faq))} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido" tabindex="-1"><slot /></main>
+    <Footer />
+    <aside aria-label="Contacto rápido"><a class="wa-float is-hidden" href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp (pestaña nueva)" data-wa-float>
+      <Icon name="whatsapp" />
+    </a></aside>
+    <script>
+      import '~/scripts/site';
+    </script>
+  </body>
+</html>

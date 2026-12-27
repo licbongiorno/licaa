@@ -1,0 +1,20 @@
+---
+import { overpasses, shape, toPath, type ShapeName } from '~/lib/thread';
+
+interface Props {
+  name: ShapeName;
+  /** Formas de color detrás del hilo, en la caja de 1000 × 1000. */
+  discs?: { cx: number; cy: number; r: number; tone: 'arena' | 'salvia' | 'terracota' | 'oliva' }[];
+  class?: string;
+  crop?: string;
+}
+const { name, discs = [], class: className, crop = '0 0 1000 1000' } = Astro.props;
+const line = shape(name);
+const over = overpasses(line);
+---
+<svg class:list={['thread-art', className]} viewBox={crop} data-draw aria-hidden="true" focusable="false">
+  {discs.map((d) => <circle class={`disc disc-${d.tone}`} cx={d.cx} cy={d.cy} r={d.r} />)}
+  <path class="thread" pathLength="1" d={toPath(line)} />
+  {over && <path class="halo" d={over} />}
+  {over && <path class="thread-over" d={over} />}
+</svg>

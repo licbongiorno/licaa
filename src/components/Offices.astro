@@ -1,0 +1,18 @@
+---
+import { mapEmbed, mapLink, site } from '~/config/site';
+import Icon from './Icon.astro';
+---
+<ul class="offices">
+  {site.offices.map((o) => (
+    <li>
+      <h4>{o.name}</h4>
+      <p>{o.street}, {site.city}, {site.region}</p>
+      <p class="office-actions">
+        <button type="button" class="link-button" data-map={mapEmbed(o.street)} data-map-title={`Mapa: ${o.street}, ${site.city}`} hidden><Icon name="pin" />Mostrar mapa</button>
+        <a class="link" href={mapLink(o.street)} target="_blank" rel="noopener noreferrer">Cómo llegar<span class="sr-only"> a {o.street} (Google Maps, pestaña nueva)</span></a>
+      </p>
+      <div class="map-slot" hidden></div>
+    </li>
+  ))}
+</ul>
+<p class="fine">El mapa se carga desde Google solo si elegís mostrarlo.</p>

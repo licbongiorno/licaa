@@ -1,0 +1,16 @@
+---
+import Base from '~/layouts/Base.astro';
+import ThreadArt from '~/components/ThreadArt.astro';
+---
+<Base noindex path="/404/" title="Página no encontrada | Lic. Nathalia Andrada" description="La página que buscás no existe o cambió de dirección.">
+  <section class="page-hero">
+    <div class="wrap page-hero-grid">
+      <div>
+        <h1>Por acá se perdió el hilo.</h1>
+        <p class="lead">La página que buscás no existe o cambió de dirección.</p>
+        <a class="btn btn-solid" href="/">Volver al inicio</a>
+      </div>
+      <ThreadArt name="quiebre" discs={[{ cx: 580, cy: 735, r: 220, tone: 'arena' }]} />
+    </div>
+  </section>
+</Base>

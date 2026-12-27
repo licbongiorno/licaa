@@ -1,0 +1,35 @@
+---
+import { overpasses, shape, toPath } from '~/lib/thread';
+import WhatsAppButton from './WhatsAppButton.astro';
+const line = shape('nudo');
+const over = overpasses(line);
+const nodes = [62, 104, 143, 190];
+const p = (i: number) => line[i]!;
+const links = nodes.map((n, k) => { const q = nodes[(k + 1) % nodes.length]!; return `M${p(n).join(' ')}L${p(q).join(' ')}`; }).join('');
+---
+<section class="hero" aria-labelledby="hero-title" data-wa-hide>
+  <svg class="hero-art" viewBox="0 0 1000 1000" data-hero-art aria-hidden="true" focusable="false">
+    <path class="blob blob-1" d="M812 372c18 168-96 330-268 372-176 42-372-50-424-222C70 354 168 152 344 98c190-58 448 78 468 274Z" />
+    <path class="blob blob-2" d="M452 700c10 104-66 196-172 204-108 8-206-70-210-178-4-104 78-190 184-194 104-4 188 66 198 168Z" />
+    <path class="blob blob-3" d="M742 300c4 66-46 122-112 126-68 4-126-48-128-114-2-68 48-122 116-126 66-4 120 48 124 114Z" />
+    <path class="links" data-links d={links} />
+    <path class="thread" data-thread d={toPath(line)} />
+    <path class="halo" data-halo d={over} />
+    <path class="thread-over" data-over d={over} />
+    {nodes.map((n) => <circle class="node" data-node={n} cx={p(n)[0]} cy={p(n)[1]} r="11" />)}
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="hero-sign"><strong>Lic. Nathalia Andrada</strong><span>Psicóloga. Psicoanálisis y enfoque sistémico.</span></p>
+      <h1 id="hero-title">Hay algo de vos que merece ser escuchado.</h1>
+      <p class="hero-text">Un espacio terapéutico donde hacer una pausa, poner en palabras aquello que duele y explorar nuevas formas de relacionarte con tu historia, tus vínculos y tu deseo.</p>
+      <div class="hero-actions">
+        <WhatsAppButton />
+        <a class="link" href="#mirada">Conocer mi mirada</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '~/scripts/hero';
+</script>

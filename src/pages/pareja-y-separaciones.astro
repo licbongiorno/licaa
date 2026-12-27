@@ -1,0 +1,44 @@
+---
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import Closing from '~/components/Closing.astro';
+---
+<Base crumb="Pareja y separaciones" path="/pareja-y-separaciones/"
+  title="Terapia para crisis de pareja y separaciones | Lic. Nathalia Andrada"
+  description="Orientación a parejas y terapia individual para crisis de pareja, separaciones y conflictos vinculares. Presencial en Alta Gracia, Córdoba, y online.">
+  <PageHero crumb="Pareja y separaciones" title="Hay conversaciones que una relación no puede tener sola." lead="Acompaño a parejas en crisis y a personas que atraviesan una separación o un vínculo que duele. El propósito no es que sigan juntos ni que se separen: es que puedan escuchar qué está pasando." art="distancia" discs={[{ cx: 450, cy: 610, r: 200, tone: 'salvia' }, { cx: 720, cy: 420, r: 110, tone: 'terracota' }]} />
+  <section class="section">
+    <div class="wrap split">
+      <h2>Una crisis de pareja</h2>
+      <div class="prose">
+        <p>Algunas crisis llegan con un hecho puntual: una infidelidad, una mudanza, un hijo, una pérdida. Otras se instalan despacio, en discusiones que siempre terminan en el mismo lugar o en un silencio que se volvió costumbre.</p>
+        <p>En la orientación a parejas miramos la dinámica entre ambos: qué se pide y cómo, qué se calla, qué acuerdos quedaron viejos. No busco establecer quién tiene razón.</p>
+        <h3>¿Consultar en pareja o de forma individual?</h3>
+        <p>Las dos opciones son posibles. Si la otra persona no quiere o no puede venir, un espacio propio también permite pensar el vínculo y el lugar que ocupás en él.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section tint">
+    <div class="wrap split">
+      <h2>Separarse</h2>
+      <div class="prose">
+        <p>Una separación es más que el final de una relación. Se pierde también una rutina, un proyecto, una imagen de futuro. Aun cuando fue una decisión propia, puede haber enojo, alivio, miedo y tristeza al mismo tiempo.</p>
+        <p>El proceso terapéutico ofrece un lugar para atravesar ese duelo sin apuro, tomar decisiones con más claridad y preguntarse qué se quiere construir después.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="vinculos">
+    <div class="wrap split">
+      <h2>Los vínculos que se repiten</h2>
+      <div class="prose">
+        <p>Distintas personas, la misma escena. Elegir a quien no está disponible, cuidar siempre de más, callar para que nadie se vaya. Cuando un modo de vincularse insiste, suele tener una historia.</p>
+        <p>Reconocerla no borra lo vivido, pero permite revisar la posición propia y abrir otras maneras de estar con los demás: con una pareja, con la familia de origen, con amistades, en el trabajo.</p>
+        <aside class="notice">
+          <h3>Si hay violencia</h3>
+          <p>Si en tu relación hay violencia o miedo, tu seguridad es lo primero. En Argentina, la <a href="tel:144">Línea 144</a> brinda orientación, y ante una emergencia corresponde llamar al <a href="tel:911">911</a>.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <Closing text="Contame si la consulta es individual o en pareja, y si preferís atención presencial u online." />
+</Base>

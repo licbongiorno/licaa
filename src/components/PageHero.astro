@@ -1,0 +1,20 @@
+---
+import type { ComponentProps } from 'astro/types';
+import WhatsAppButton from './WhatsAppButton.astro';
+import ThreadArt from './ThreadArt.astro';
+interface Props { crumb: string; title: string; lead: string; art: ComponentProps<typeof ThreadArt>['name']; discs?: ComponentProps<typeof ThreadArt>['discs']; cta?: string }
+const { crumb, title, lead, art, discs, cta = 'Solicitar una consulta' } = Astro.props;
+---
+<section class="page-hero" data-wa-hide>
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Ruta de navegación">
+        <ol><li><a href="/">Inicio</a></li><li aria-current="page">{crumb}</li></ol>
+      </nav>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <WhatsAppButton label={cta} />
+    </div>
+    <ThreadArt name={art} discs={discs} />
+  </div>
+</section>

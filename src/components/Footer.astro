@@ -1,0 +1,32 @@
+---
+import { mapLink, nav, site, waLink } from '~/config/site';
+import Icon from './Icon.astro';
+import Mark from './Mark.astro';
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-id">
+      <Mark />
+      <p class="footer-name">{site.name}</p>
+      <p>Licenciada en Psicología ({site.university}). {site.tagline}.</p>
+      {site.license && <p>{site.license}</p>}
+    </div>
+    <nav aria-label="Pie de página">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/privacidad/">Privacidad</a></li>
+      </ul>
+    </nav>
+    <address>
+      {site.offices.map((o) => (
+        <p>{o.name}<br /><a href={mapLink(o.street)} target="_blank" rel="noopener noreferrer">{o.street}, {site.city}, {site.region}</a></p>
+      ))}
+      <p><a href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp {site.phone.display}</a></p>
+      {site.instagram && <p><a class="with-icon" href={site.instagram} target="_blank" rel="me noopener noreferrer"><Icon name="instagram" /> Instagram</a></p>}
+    </address>
+  </div>
+  <div class="wrap footer-note">
+    <p>Este sitio es informativo y no es un canal de urgencias. Si vos u otra persona están en riesgo, acudí a la guardia más cercana o llamá al <a href="tel:107">107</a> o al <a href="tel:911">911</a>. En Argentina, la línea nacional de salud mental <a href="tel:08009990091">0800-999-0091</a> atiende las 24 horas.</p>
+    <p>© {new Date().getFullYear()} {site.name}</p>
+  </div>
+</footer>

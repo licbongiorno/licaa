@@ -1,0 +1,44 @@
+---
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import Offices from '~/components/Offices.astro';
+import Faq from '~/components/Faq.astro';
+import Contact from '~/components/Contact.astro';
+import { careFaq } from '~/lib/content';
+---
+<Base crumb="Atención" path="/atencion/" faq={careFaq}
+  title="Consultorio en Alta Gracia y terapia online | Lic. Nathalia Andrada"
+  description="Psicóloga en Alta Gracia, Córdoba: Las Rosas 970 y Psique Salud Mental Integral, Arturo Illia 476. Terapia psicológica online para Argentina y otros países.">
+  <PageHero crumb="Atención" title="En el consultorio o desde donde estés." lead="Atiendo de forma presencial en Alta Gracia, Córdoba, y online a personas de otras provincias y países hispanohablantes." art="cadena" discs={[{ cx: 380, cy: 520, r: 200, tone: 'salvia' }, { cx: 640, cy: 520, r: 200, tone: 'arena' }]} cta="Consultar disponibilidad" />
+  <section class="section">
+    <div class="wrap split">
+      <h2>Presencial en Alta Gracia</h2>
+      <div class="prose">
+        <h3>Dos consultorios</h3>
+        <Offices />
+      </div>
+    </div>
+  </section>
+  <section class="section tint">
+    <div class="wrap split">
+      <h2>Terapia online</h2>
+      <div class="prose">
+        <p>La modalidad online permite sostener un espacio terapéutico cuando la distancia, los horarios o la crianza dificultan el traslado. También es una opción para quienes viven fuera de Argentina y quieren hacer terapia en español.</p>
+        <p>La atención a otras provincias y países está sujeta a disponibilidad y a la viabilidad profesional en cada caso. Lo conversamos antes de comenzar.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <h2>Qué tipo de consultas recibo</h2>
+      <div class="prose">
+        <ul>
+          <li>Psicoterapia individual para personas adultas.</li>
+          <li>Orientación y acompañamiento a parejas.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <Faq title="Antes de empezar" items={careFaq} />
+  <Contact />
+</Base>

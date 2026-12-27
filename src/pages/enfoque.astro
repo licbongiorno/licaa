@@ -1,0 +1,45 @@
+---
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import Closing from '~/components/Closing.astro';
+---
+<Base crumb="Mi mirada" path="/enfoque/"
+  title="Terapia psicoanalítica y sistémica | Lic. Nathalia Andrada"
+  description="Cómo trabaja la Lic. Nathalia Andrada, psicóloga de orientación psicoanalítica que integra el enfoque sistémico: escucha, historia, síntoma y vínculos.">
+  <PageHero crumb="Mi mirada" title="Una escucha para lo singular, una mirada sobre los vínculos." lead="Trabajo desde el psicoanálisis e integro aportes del enfoque sistémico. Uno invita a escuchar lo que insiste en cada historia. El otro, a mirar la trama de relaciones en la que esa historia sucede." art="lazos" discs={[{ cx: 390, cy: 500, r: 230, tone: 'arena' }, { cx: 640, cy: 500, r: 190, tone: 'salvia' }]} />
+  <section class="section">
+    <div class="wrap split">
+      <h2>Qué escucha el psicoanálisis</h2>
+      <div class="prose">
+        <p>El psicoanálisis parte de una idea sencilla y exigente: no todo lo que nos mueve es consciente. Hay elecciones que se repiten sin que sepamos por qué, malestares que no encuentran explicación, palabras que se nos escapan y dicen más de lo que queríamos.</p>
+        <p>En sesión se habla con libertad, sin tener que ordenar el relato ni llegar con un tema preparado. De a poco, en lo que se dice y en cómo se dice, empiezan a aparecer las marcas de una historia propia.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section tint">
+    <div class="wrap split">
+      <h2>Qué aporta la mirada sistémica</h2>
+      <div class="prose">
+        <p>Nadie sufre en el vacío. El enfoque sistémico observa los vínculos en los que estamos: la pareja, la familia de origen, los hijos, el trabajo. Presta atención a los lugares que cada quien ocupa, a los acuerdos que nunca se dijeron y a los modos de comunicarse que sostienen un conflicto.</p>
+        <p>Es una mirada especialmente útil cuando la consulta gira en torno a una relación, y también cuando consulta una pareja.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <h2>Cómo se encuentran en la práctica</h2>
+      <div class="prose">
+        <p>Integrar no es mezclar técnicas. Es poder preguntarse, frente a cada persona, qué necesita ser escuchado: una angustia que no tiene nombre, una escena que se repite, una posición en la familia que ya no se quiere ocupar.</p>
+        <p>Por eso no trabajo con recetas ni con un recorrido igual para todos. El proceso se construye con quien consulta, a su tiempo.</p>
+        <h3>Qué no vas a encontrar</h3>
+        <ul>
+          <li>Consejos sobre cómo deberías vivir.</li>
+          <li>Promesas de resultados ni plazos garantizados.</li>
+          <li>Juicios sobre tus decisiones.</li>
+        </ul>
+        <p><a class="link" href="/atencion/">Ver modalidades de atención</a></p>
+      </div>
+    </div>
+  </section>
+  <Closing />
+</Base>

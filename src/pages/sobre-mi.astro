@@ -1,0 +1,51 @@
+---
+import Base from '~/layouts/Base.astro';
+import Portrait from '~/components/Portrait.astro';
+import WhatsAppButton from '~/components/WhatsAppButton.astro';
+import Closing from '~/components/Closing.astro';
+import { site } from '~/config/site';
+---
+<Base kind="ProfilePage" crumb="Sobre mí" path="/sobre-mi/"
+  title="Sobre mí | Lic. Nathalia Andrada, psicóloga en Alta Gracia"
+  description="Nathalia Andrada es Licenciada en Psicología por la Universidad Nacional de Córdoba. 11 años de experiencia desde el psicoanálisis y el enfoque sistémico.">
+  <section class="page-hero about" data-wa-hide>
+    <div class="wrap intro-grid">
+      <div>
+        <nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li aria-current="page">Sobre mí</li></ol></nav>
+        <h1>Un espacio de escucha y encuentro.</h1>
+        <p class="lead">Soy Nathalia Andrada, Licenciada en Psicología por la Universidad Nacional de Córdoba. Hace 11 años acompaño procesos terapéuticos desde una perspectiva psicoanalítica, integrando aportes del enfoque sistémico.</p>
+        <p>Entiendo la terapia como un espacio de pausa, escucha y exploración de aquello que muchas veces permanece fuera de nuestra conciencia.</p>
+        <p>Acompaño a cada persona desde una posición cálida y respetuosa, sin juicios ni respuestas prefabricadas, reconociendo la singularidad de cada historia.</p>
+        <WhatsAppButton />
+      </div>
+      <Portrait eager />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <h2>Formación y práctica</h2>
+      <dl class="facts facts-wide">
+        <div><dt>Título</dt><dd>Licenciada en Psicología, {site.university}</dd></div>
+        {site.license && <div><dt>Matrícula</dt><dd>{site.license}</dd></div>}
+        <div><dt>Experiencia</dt><dd>11 años</dd></div>
+        <div><dt>Orientación</dt><dd>Psicoanálisis y enfoque sistémico, en un abordaje integrativo</dd></div>
+        <div><dt>Población</dt><dd>Adultos, principalmente mujeres, y orientación a parejas</dd></div>
+        <div><dt>Atención</dt><dd>Presencial en Alta Gracia, Córdoba, y online</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section tint">
+    <div class="wrap split">
+      <h2>Las preguntas que más me convocan</h2>
+      <div class="prose">
+        <p>Buena parte de mi trabajo transcurre junto a mujeres de entre 30 y 45 años: la maternidad y lo que transforma, las crisis de pareja, las separaciones, los vínculos que se volvieron difíciles y la construcción de nuevos proyectos.</p>
+        <ul class="links-list">
+          <li><a href="/maternidad-y-transformaciones/">Maternidad y transformaciones</a></li>
+          <li><a href="/pareja-y-separaciones/">Pareja, separaciones y vínculos</a></li>
+          <li><a href="/angustia-y-ansiedad/">Angustia y ansiedad</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <Closing />
+</Base>

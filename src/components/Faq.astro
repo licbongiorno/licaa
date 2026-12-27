@@ -1,0 +1,18 @@
+---
+export interface QA { q: string; a: string }
+interface Props { items: readonly QA[]; title: string }
+const { items, title } = Astro.props;
+---
+<section class="faq section" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <h2 id="faq-title">{title}</h2>
+    <div>
+      {items.map((it) => (
+        <details>
+          <summary><h3>{it.q}</h3></summary>
+          <p>{it.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

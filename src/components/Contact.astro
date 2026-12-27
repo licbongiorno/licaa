@@ -1,0 +1,40 @@
+---
+import { site } from '~/config/site';
+import WhatsAppButton from './WhatsAppButton.astro';
+import Icon from './Icon.astro';
+---
+<section class="contact section" id="contacto" aria-labelledby="contacto-title" data-wa-hide>
+  <div class="wrap contact-grid">
+    <div class="contact-lead">
+      <h2 id="contacto-title">Podemos comenzar por una conversación.</h2>
+      <p class="lead">Si sentís que es momento de darte un espacio para vos, podés escribirme para consultar por la modalidad de atención y disponibilidad.</p>
+      <WhatsAppButton label="Escribirme por WhatsApp" />
+      <p class="contact-phone">{site.phone.display}</p>
+      {site.instagram && <p><a class="link with-icon" href={site.instagram} target="_blank" rel="me noopener noreferrer"><Icon name="instagram" /> Instagram</a></p>}
+    </div>
+
+    {/* Sin JavaScript, el formulario abre WhatsApp con el mensaje base. Nada pasa por un servidor propio. */}
+    <form class="contact-form" action={`https://wa.me/${site.phone.wa}`} method="get" target="_blank" data-contact-form>
+      <h3>O prepará tu mensaje</h3>
+      <input type="hidden" name="text" value="Hola Nathalia, estuve viendo tu página y quisiera consultar por un espacio de atención psicológica." />
+      <div class="field">
+        <label for="f-nombre">Tu nombre <span>(opcional)</span></label>
+        <input id="f-nombre" type="text" autocomplete="given-name" maxlength="60" data-field="nombre" />
+      </div>
+      <fieldset>
+        <legend>¿Para quién es la consulta?</legend>
+        <label><input type="radio" name="_para" value="para mí" checked data-field="para" /> Para mí</label>
+        <label><input type="radio" name="_para" value="para mi pareja y para mí" data-field="para" /> Para mi pareja y para mí</label>
+      </fieldset>
+      <fieldset>
+        <legend>Modalidad</legend>
+        <label><input type="radio" name="_mod" value="presencial en Alta Gracia" checked data-field="modalidad" /> Presencial</label>
+        <label><input type="radio" name="_mod" value="online" data-field="modalidad" /> Online</label>
+        <label><input type="radio" name="_mod" value="presencial u online" data-field="modalidad" /> Cualquiera de las dos</label>
+      </fieldset>
+      <p class="preview" aria-live="polite" data-preview hidden></p>
+      <button class="btn btn-outline" type="submit">Abrir en WhatsApp</button>
+      <p class="fine">Este formulario no guarda datos: solo arma el texto que vas a enviar vos. No hace falta que cuentes el motivo de tu consulta. <a href="/privacidad/">Privacidad</a>.</p>
+    </form>
+  </div>
+</section>

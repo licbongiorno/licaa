@@ -1,0 +1,16 @@
+---
+import WhatsAppButton from './WhatsAppButton.astro';
+import ThreadArt from './ThreadArt.astro';
+interface Props { title?: string; text?: string }
+const { title = 'Podemos comenzar por una conversación.', text = 'Escribime para consultar por la modalidad de atención y la disponibilidad de turnos.' } = Astro.props;
+---
+<section class="closing section" aria-labelledby="cierre-title" data-wa-hide>
+  <div class="wrap closing-row">
+    <div>
+      <h2 id="cierre-title">{title}</h2>
+      <p class="lead">{text}</p>
+      <WhatsAppButton label="Escribirme por WhatsApp" />
+    </div>
+    <ThreadArt name="horizonte" discs={[{ cx: 380, cy: 660, r: 230, tone: 'arena' }]} />
+  </div>
+</section>

@@ -1,0 +1,9 @@
+---
+import { overpasses, shape, toPath } from '~/lib/thread';
+const line = shape('nudo');
+---
+<svg class="mark" viewBox="60 50 860 900" width="34" height="36" aria-hidden="true" focusable="false">
+  <path class="thread" d={toPath(line)} />
+  <path class="halo" d={overpasses(line, 1, 5)} />
+  <path class="thread-over" d={overpasses(line, 1, 5)} />
+</svg>
