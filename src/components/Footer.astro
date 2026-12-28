@@ -1,5 +1,5 @@
 ---
-import { mapLink, nav, site, waLink } from '~/config/site';
+import { mapLink, nav, pageMessage, site, waLink } from '~/config/site';
 import Icon from './Icon.astro';
 import Mark from './Mark.astro';
 ---
@@ -21,7 +21,7 @@ import Mark from './Mark.astro';
       {site.offices.map((o) => (
         <p>{o.name}<br /><a href={mapLink(o.street)} target="_blank" rel="noopener noreferrer">{o.street}, {site.city}, {site.region}</a></p>
       ))}
-      <p><a href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp {site.phone.display}</a></p>
+      <p><a href={waLink(pageMessage(Astro.url.pathname))} target="_blank" rel="noopener noreferrer">WhatsApp {site.phone.display}</a></p>
       {site.instagram && <p><a class="with-icon" href={site.instagram} target="_blank" rel="me noopener noreferrer"><Icon name="instagram" /> Instagram</a></p>}
     </address>
   </div>

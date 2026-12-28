@@ -8,6 +8,7 @@ const warnings = [];
 const pages = readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html'));
 const html = Object.fromEntries(pages.map((p) => [p, readFileSync(join(dist, p), 'utf8')]));
 const decode = (s) => s.replaceAll('&#38;', '&').replaceAll('&amp;', '&').replaceAll('&quot;', '"');
+const waByPage = new Map();
 const seen = { title: new Map(), description: new Map() };
 
 for (const [page, src] of Object.entries(html)) {
@@ -44,6 +45,7 @@ for (const [page, src] of Object.entries(html)) {
     if (href.startsWith('https://wa.me/')) {
       const u = new URL(href);
       if (u.pathname !== '/5493515282334' || !u.searchParams.get('text')?.startsWith('Hola Nathalia')) fail(`WhatsApp incorrecto: ${href}`);
+      waByPage.set(page, (waByPage.get(page) ?? new Set()).add(u.searchParams.get('text')));
     } else if (href.startsWith('/') || href.startsWith('#')) {
       const [path, hash] = href.split('#');
       const target = path ? join(path, 'index.html').slice(1) : page;
@@ -53,6 +55,17 @@ for (const [page, src] of Object.entries(html)) {
   }
 }
 for (const f of ['robots.txt', 'sitemap-index.xml', 'sitemap-0.xml', 'llms.txt', 'og.png', 'favicon.svg']) if (!existsSync(join(dist, f))) errors.push(`falta ${f}`);
+
+// Dentro de cada página interior, todos los botones deben sugerir el mismo mensaje, y uno distinto al de las demás.
+const themed = ['sobre-mi', 'enfoque', 'maternidad-y-transformaciones', 'pareja-y-separaciones', 'angustia-y-ansiedad', 'atencion'];
+const used = new Set();
+for (const p of themed) {
+  const messages = [...(waByPage.get(`${p}/index.html`) ?? [])];
+  if (messages.length !== 1) errors.push(`${p}: se esperaba un único mensaje de WhatsApp y hay ${messages.length}`);
+  if (used.has(messages[0])) errors.push(`${p}: repite el mensaje de WhatsApp de otra página`);
+  used.add(messages[0]);
+}
+if (/ansiedad|angustia/i.test([...(waByPage.get('angustia-y-ansiedad/index.html') ?? [])].join())) errors.push('angustia-y-ansiedad: el mensaje revela un motivo de consulta');
 
 const home = html['index.html'];
 if (home.includes('localhost')) warnings.push('PUBLIC_SITE_URL sin definir: canonical y sitemap apuntan a localhost');

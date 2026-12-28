@@ -31,7 +31,23 @@ export const site = {
 const DEFAULT_MESSAGE =
   'Hola Nathalia, estuve viendo tu página y quisiera consultar por los espacios de atención psicológica. ¿Podrías contarme sobre la disponibilidad de turnos y modalidades?';
 
-export const waLink = (message: string = DEFAULT_MESSAGE) =>
+/**
+ * Mensaje según la página desde la que se escribe. Menciona qué se estaba leyendo, nunca un
+ * motivo de consulta: por eso la página de angustia y ansiedad no nombra su tema.
+ * La persona lo ve y puede cambiarlo antes de enviarlo.
+ */
+const PAGE_MESSAGES: Record<string, string> = {
+  '/sobre-mi/': 'Hola Nathalia, estuve leyendo sobre vos en tu página y quisiera consultar por los espacios de atención psicológica. ¿Podrías contarme sobre la disponibilidad de turnos y modalidades?',
+  '/enfoque/': 'Hola Nathalia, estuve leyendo en tu página sobre tu manera de trabajar y quisiera consultar por un espacio de terapia. ¿Podrías contarme sobre la disponibilidad de turnos y modalidades?',
+  '/maternidad-y-transformaciones/': 'Hola Nathalia, estuve leyendo tu página sobre maternidad y transformaciones y quisiera consultar por un espacio de atención. ¿Podrías contarme sobre la disponibilidad de turnos y modalidades?',
+  '/pareja-y-separaciones/': 'Hola Nathalia, estuve leyendo tu página sobre pareja y vínculos y quisiera consultar por un espacio de atención. ¿Podrías contarme sobre la disponibilidad de turnos y modalidades, individual o en pareja?',
+  '/angustia-y-ansiedad/': 'Hola Nathalia, estuve leyendo tu página y quisiera consultar por un espacio individual para personas adultas. ¿Podrías contarme sobre la disponibilidad de turnos y modalidades?',
+  '/atencion/': 'Hola Nathalia, estuve viendo en tu página las modalidades de atención y quisiera consultar por la disponibilidad de turnos. ¿Podrías contarme qué opciones hay, presenciales u online?',
+};
+
+export const pageMessage = (path: string) => PAGE_MESSAGES[path] ?? DEFAULT_MESSAGE;
+
+export const waLink = (message: string) =>
   `https://wa.me/${site.phone.wa}?text=${encodeURIComponent(message)}`;
 
 const mapQuery = (street: string) => encodeURIComponent(`${street}, ${site.city}, ${site.region}, Argentina`);

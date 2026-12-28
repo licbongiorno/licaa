@@ -4,7 +4,7 @@ import '~/styles/global.css';
 import Header from '~/components/Header.astro';
 import Footer from '~/components/Footer.astro';
 import Icon from '~/components/Icon.astro';
-import { site, waLink } from '~/config/site';
+import { pageMessage, site, waLink } from '~/config/site';
 import { absolute, pageGraph, type PageMeta } from '~/lib/schema';
 
 interface Props extends PageMeta { faq?: readonly { q: string; a: string }[]; noindex?: boolean }
@@ -47,7 +47,7 @@ const url = absolute(path);
     <Header />
     <main id="contenido" tabindex="-1"><slot /></main>
     <Footer />
-    <aside aria-label="Contacto rápido"><a class="wa-float is-hidden" href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp (pestaña nueva)" data-wa-float>
+    <aside aria-label="Contacto rápido"><a class="wa-float is-hidden" href={waLink(pageMessage(path))} target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp (pestaña nueva)" data-wa-float>
       <Icon name="whatsapp" />
     </a></aside>
     <script>

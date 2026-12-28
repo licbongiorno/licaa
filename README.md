@@ -69,6 +69,10 @@ src/styles/            base, componentes, portada, animación inicial
 
 Dura 3,4 segundos (las palabras ya están completas a los 2), se ve una vez por pestaña y se acelera si la persona toca, escribe o hace scroll. Con `prefers-reduced-motion` se muestra directamente la composición final. Para volver a verla: abrir una pestaña nueva.
 
+## Mensajes de WhatsApp
+
+Cada página sugiere un mensaje distinto, así Nathalia sabe desde dónde le escriben sin usar rastreadores. Se editan en `PAGE_MESSAGES`, en `src/config/site.ts`. No incluir motivos de consulta ni datos de salud.
+
 ## Decisiones
 
 - **Sin GSAP ni Tailwind.** Transformar una línea en otra son pocas líneas de código propio, y el diseño es a medida.
