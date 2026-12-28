@@ -1,6 +1,7 @@
 ---
 import { createHash } from 'node:crypto';
 import Base from '~/layouts/Base.astro';
+import Overture from '~/components/Overture.astro';
 import Hero from '~/components/Hero.astro';
 import Portrait from '~/components/Portrait.astro';
 import ThreadArt from '~/components/ThreadArt.astro';
@@ -30,6 +31,7 @@ const discs = {
   faq={homeFaq}
 >
   <script is:inline slot="head" set:html={gate} />
+  <Overture slot="overture" />
   <Hero />
 
   <section class="intro-section section" aria-labelledby="presentacion">

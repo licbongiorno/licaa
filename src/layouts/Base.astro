@@ -43,6 +43,7 @@ const url = absolute(path);
     <script is:inline type="application/ld+json" set:html={JSON.stringify(pageGraph(meta, faq))} />
   </head>
   <body>
+    <slot name="overture" />
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <Header />
     <main id="contenido" tabindex="-1"><slot /></main>

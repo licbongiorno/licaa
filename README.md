@@ -58,15 +58,22 @@ src/config/site.ts     Datos profesionales, WhatsApp, navegación
 src/lib/thread.ts      El hilo: formas, transformación y cruces
 src/lib/content.ts     Ejes, tarjetas y preguntas frecuentes
 src/lib/schema.ts      JSON-LD
-src/scripts/hero.ts    Animación inicial «Lo que nos habita»
+src/scripts/overture.ts Introducción a pantalla completa
+src/scripts/hero.ts    Nudo de la portada, que se afloja con el scroll
 src/scripts/axes.ts    Hilo que cambia de forma en los cuatro ejes
 src/scripts/site.ts    Menú, mapas, formulario, botón flotante
 src/styles/            base, componentes, portada, animación inicial
 ```
 
-### La animación inicial
+### La introducción
 
-Dura 3,4 segundos (las palabras ya están completas a los 2), se ve una vez por pestaña y se acelera si la persona toca, escribe o hace scroll. Con `prefers-reduced-motion` se muestra directamente la composición final. Para volver a verla: abrir una pestaña nueva.
+Apertura a pantalla completa de unos 6,5 segundos (`src/scripts/overture.ts`): *detenerse, escucharse, encontrarse*. El proceso creativo está en [docs/introduccion.md](docs/introduccion.md).
+
+- Se ve una vez por pestaña y solo en la portada. Para repetirla, abrir una pestaña nueva.
+- Se salta con el botón, un clic, una tecla o el scroll.
+- No aparece con `prefers-reduced-motion`, sin JavaScript ni al llegar a un ancla. Si el script falla, se retira sola a los 11 segundos.
+- La portada está compuesta debajo desde el inicio. Por eso Lighthouse mide una carga rápida, aunque la persona recién la vea al terminar o saltar la apertura.
+- Para acortarla: constantes `LISTEN`, `MEET`, `REVEAL` y `REVEAL_MS`. Para quitarla: borrar `<Overture />` y el script `gate` de `src/pages/index.astro`.
 
 ## Mensajes de WhatsApp
 

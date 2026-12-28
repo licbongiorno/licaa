@@ -1,0 +1,18 @@
+---
+/** Apertura a pantalla completa. Solo se muestra cuando <html> tiene la clase `intro`. Ver docs/introduccion.md */
+---
+<div class="overture" data-overture>
+  <div class="overture-night" data-night></div>
+  <svg class="overture-art" data-overture-art aria-hidden="true" focusable="false">
+    <path class="voices" data-voices />
+    <path class="thread" data-ov-thread />
+    <path class="halo" data-ov-halo />
+    <path class="thread-over" data-ov-over />
+  </svg>
+  <div class="overture-words" aria-hidden="true">
+    <p data-word="stop"><span>Detenerse</span></p>
+    <p data-word="listen"><span>Escucharse</span></p>
+    <p data-word="meet"><span>Encon</span><span>trarse</span></p>
+  </div>
+  <button class="overture-skip" type="button" data-skip>Saltar<span class="sr-only"> la introducción</span></button>
+</div>

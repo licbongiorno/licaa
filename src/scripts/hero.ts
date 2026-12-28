@@ -1,10 +1,10 @@
 /**
- * «Lo que nos habita»: una línea entra, se enreda, forma un nudo flojo y deja lugar a las palabras.
- * Al hacer scroll, el nudo se afloja. El SVG final ya viene en el HTML: si esto no corre, no falta nada.
+ * El hilo de la portada: al hacer scroll, el nudo se afloja. La apertura previa está en overture.ts.
+ * El SVG final ya viene en el HTML: si esto no corre, no falta nada.
  */
-import { clamp, easeInOut, fromControls, morph, overpasses, shape, toPath, type Line, type Pt } from '~/lib/thread';
+import { clamp, fromControls, morph, overpasses, shape, toPath, type Line } from '~/lib/thread';
+import { playOverture } from './overture';
 
-const INTRO_MS = 3400;
 const svg = document.querySelector<SVGSVGElement>('[data-hero-art]');
 const root = document.documentElement;
 
@@ -16,9 +16,9 @@ if (svg) {
   const links = pick('[data-links]');
   const nodes = [...svg.querySelectorAll<SVGCircleElement>('[data-node]')].map((el) => ({ el, i: Number(el.dataset['node']) }));
 
-  const render = (line: Line, drawn = 1) => {
-    thread.setAttribute('d', toPath(line, drawn));
-    const o = overpasses(line, drawn);
+  const render = (line: Line) => {
+    thread.setAttribute('d', toPath(line));
+    const o = overpasses(line);
     halo.setAttribute('d', o);
     over.setAttribute('d', o);
     let arcs = '';
@@ -52,51 +52,5 @@ if (svg) {
     if (scrollY > 0) update();
   };
 
-  if (!root.classList.contains('intro')) {
-    enableLoosening();
-  } else {
-    const box = svg.getBoundingClientRect();
-    const scale = 1000 / box.width;
-    const at = (x: number, y: number): Pt => [(x - box.left) * scale, (y - box.top) * scale];
-    const [w, h] = [innerWidth, innerHeight];
-    const opening = fromControls(
-      [[-0.06, 0.56], [0.12, 0.5], [0.3, 0.6], [0.48, 0.47], [0.66, 0.57], [0.84, 0.46], [1.06, 0.53]].map(([x, y]) => at(x! * w, y! * h)),
-    );
-    // El enredo se forma en el lugar del dibujo, para no cruzarse con las palabras.
-    const tangle = shape('enredo');
-
-    // Al terminar su entrada, cada texto deja de animarse sin esperar al dibujo.
-    document.querySelector('.hero-copy')?.addEventListener('animationend', (e) => (e.target as Element).classList.add('has-entered'));
-
-    let start = 0;
-    let last = 0;
-    let elapsed = 0;
-    let speed = 1;
-    const hurry = () => {
-      speed = 5;
-      document.getAnimations().forEach((a) => { a.playbackRate = 5; });
-    };
-    const signals = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const;
-    signals.forEach((s) => addEventListener(s, hurry, { passive: true, once: true }));
-
-    const frame = (now: number) => {
-      if (!start) { start = now; last = now; }
-      elapsed += Math.min(now - last, 64) * speed;
-      last = now;
-      const drawn = easeInOut(clamp(elapsed / 1000));
-      const gather = clamp((elapsed - 350) / 1250);
-      const settle = clamp((elapsed - 1400) / 2000);
-      let line: Line = morph(opening, tangle, gather, 0.5);
-      if (settle > 0) line = morph(line, knot, settle, 0.35);
-      render(line, drawn);
-      if (elapsed < INTRO_MS) return void requestAnimationFrame(frame);
-      signals.forEach((s) => removeEventListener(s, hurry));
-      root.classList.remove('intro');
-      render(knot);
-      enableLoosening();
-    };
-    root.classList.add('intro-running');
-    render(opening, 0.001);
-    requestAnimationFrame(frame);
-  }
+  if (!root.classList.contains('intro') || !playOverture(svg, enableLoosening)) enableLoosening();
 }

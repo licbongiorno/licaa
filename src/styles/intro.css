@@ -1,30 +1,43 @@
-/*
- * Entrada del hero. El dibujo lo mueve hero.ts; las palabras dependen solo de CSS,
- * de modo que aparecen aunque el script no llegue a ejecutarse.
- */
-@property --reveal { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
-
-.intro .hero-art :is(.thread, .halo, .thread-over) { visibility: hidden; }
-.intro-running .hero-art :is(.thread, .halo, .thread-over) { visibility: visible; }
-.intro .hero-art .halo { opacity: 0; animation: fade 0.7s 2.7s both; }
-.intro .blob { animation: bloom 1.6s var(--ease) both; }
-.intro .blob-1 { animation-delay: 0.7s; }
-.intro .blob-2 { animation-delay: 0.95s; }
-.intro .blob-3 { animation-delay: 1.2s; }
-.intro .links { animation: fade 1s 2.3s both; }
-.intro .node { transform-box: fill-box; transform-origin: center; animation: bloom 0.7s var(--ease) both 1.9s; }
-.intro .site-header { animation: fade 0.9s 0.2s both; }
-.intro .hero-sign { animation: rise 0.6s var(--ease) 0.75s both; }
-.intro .hero h1 {
-  mask-image: linear-gradient(100deg, #000 calc(var(--reveal) - 30%), transparent var(--reveal));
-  animation: write 1s cubic-bezier(0.4, 0, 0.3, 1) 0.95s both;
+/* Apertura a pantalla completa. El movimiento del hilo está en scripts/overture.ts */
+.overture { display: none; }
+.intro .overture {
+  position: fixed; z-index: 60; inset: 0; display: block; overflow: hidden; color: var(--marfil); --focus: var(--marfil);
+  /* Resguardo: si el script no llegara a correr, la apertura se retira sola. */
+  animation: overture-leave 0.5s 11s forwards;
 }
-.intro .hero-text { animation: rise 0.6s var(--ease) 1.2s both; }
-.intro .hero-actions { animation: rise 0.6s var(--ease) 1.35s both; }
+@keyframes overture-leave { to { opacity: 0; visibility: hidden; } }
+.overture-night { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 65% at 50% 42%, #414a39, #2f352a 75%); }
+.overture-art { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.overture-art :is(.thread, .thread-over) { stroke: #e0b09c; }
+.overture-art .halo { stroke: #3e4736; }
+.voices { fill: none; stroke: #c9cdb9; stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: 0; }
 
-.intro .has-entered { animation: none !important; mask-image: none !important; }
+.overture-words { position: absolute; inset: 68% 0 auto; text-align: center; font: 500 clamp(2.9rem, 7.2vw, 6rem)/1.1 var(--serif); letter-spacing: -0.012em; }
+.overture-words p { position: absolute; inset: 0 0 auto; opacity: 0; transition: opacity 0.35s ease-in; }
+.overture-words span { display: inline-block; }
+.overture-words .is-in { opacity: 1; transition: opacity 0.8s ease-out; }
+/* Cada palabra entra como lo que nombra: frena, se abre, se reúne. */
+[data-word='stop'] span { transform: translateX(-0.9em); }
+[data-word='listen'] span { transform: scale(0.94); }
+[data-word='meet'] span:first-child { transform: translateX(-0.5em); }
+[data-word='meet'] span:last-child { transform: translateX(0.5em); }
+.overture-words .is-in span { transform: none; transition: transform 1.2s cubic-bezier(0.12, 0.8, 0.2, 1); }
+[data-word='listen'].is-in span { transition: transform 1.7s ease-out; }
 
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes rise { from { opacity: 0; transform: translateY(0.9rem); } }
+.overture-skip {
+  position: absolute; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+  min-height: 3rem; padding: 0 1.25rem; border: 0; background: none; color: inherit;
+  font: 500 1rem var(--sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; cursor: pointer;
+}
+.overture-opening .overture-skip { opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+
+/* La portada espera compuesta debajo; solo el hilo y sus vínculos llegan con la apertura. */
+.intro .hero-art :is(.thread, .halo, .thread-over, .links, .node) { visibility: hidden; }
+.intro .blob { opacity: 0; }
+.overture-opening .blob { opacity: 1; animation: bloom 1.3s var(--ease) both; }
+.overture-opening .blob-2 { animation-delay: 0.15s; }
+.overture-opening .blob-3 { animation-delay: 0.3s; }
+.intro-done .hero-art :is(.halo, .links) { animation: fade 0.9s both; }
+.intro-done .node { transform-box: fill-box; transform-origin: center; animation: bloom 0.6s var(--ease) both; }
+@keyframes fade { from { opacity: 0; } }
 @keyframes bloom { from { opacity: 0; transform: scale(0.55); } }
-@keyframes write { from { --reveal: 0%; } to { --reveal: 135%; } }
