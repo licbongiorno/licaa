@@ -9,7 +9,8 @@ import Mark from './Mark.astro';
       <Mark />
       <p class="footer-name">{site.name}</p>
       <p>Licenciada en Psicología ({site.university}). {site.tagline}.</p>
-      {site.license && <p>{site.license}</p>}
+      {site.license && <p>{site.legalName}. {site.license}</p>}
+      <p>{site.hours.label}</p>
     </div>
     <nav aria-label="Pie de página">
       <ul>

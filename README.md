@@ -6,10 +6,9 @@ Sitio estático hecho con [Astro](https://astro.build) y TypeScript. Sin base de
 
 | Pendiente | Dónde | Por qué |
 | --- | --- | --- |
-| **Matrícula profesional** | `license` en `src/config/site.ts` | Obligatoria. El [Código de Ética del Colegio de Psicólogxs de Córdoba](https://bvs-psi.mdp.edu.ar/wp-content/uploads/2024/07/cba_psico.pdf), art. 4.14, exige nombre y matrícula en toda promoción. |
 | **Dominio** | variable `PUBLIC_SITE_URL` | Canonical, sitemap, Open Graph y JSON-LD. |
 | **Aprobación de textos** | `src/pages/`, `src/lib/content.ts` | Las páginas interiores, las tarjetas y las preguntas frecuentes amplían el material original y hablan en nombre de Nathalia. |
-| Fotografía | guardar como `src/assets/nathalia.jpg` | Vertical 4:5, mínimo 1120 × 1400 px. El build genera AVIF y WebP. Sin foto se ve una composición abstracta. |
+| Fotografía en mayor resolución | reemplazar `src/assets/nathalia.jpg` | La actual mide 640 × 640 px. Ideal: vertical 4:5, mínimo 1120 × 1400 px. |
 | Instagram | `instagram` en `src/config/site.ts` | Mientras sea `null` no se muestra. |
 | Nombre del consultorio | `offices` en `src/config/site.ts` | "Consultorio Las Rosas" es una etiqueta descriptiva para Las Rosas 970. |
 | Líneas de ayuda | `Footer.astro`, `pareja-y-separaciones.astro` | Llamar y confirmar que 0800-999-0091 y 144 siguen vigentes. |
@@ -75,6 +74,7 @@ Cada página sugiere un mensaje distinto, así Nathalia sabe desde dónde le esc
 
 ## Decisiones
 
+- **Sin honorarios publicados**, por decisión de Nathalia. Si se agregan, el Código de Ética (art. 4.14) no permite publicitar valores menores al mínimo ético.
 - **Sin GSAP ni Tailwind.** Transformar una línea en otra son pocas líneas de código propio, y el diseño es a medida.
 - **El formulario no tiene servidor.** Arma el mensaje y abre WhatsApp: no hay datos que proteger ni spam que filtrar.
 - **Mapas a pedido.** Google recibe datos solo si la persona elige ver el mapa.
@@ -84,7 +84,7 @@ Cada página sugiere un mensaje distinto, así Nathalia sabe desde dónde le esc
 
 ## Checklist SEO
 
-- [ ] Matrícula, dominio y textos aprobados
+- [ ] Dominio y textos aprobados
 - [ ] Propiedad verificada en Google Search Console y Bing Webmaster Tools
 - [ ] Enviar `/sitemap-index.xml`
 - [ ] Probar la portada en la [prueba de resultados enriquecidos](https://search.google.com/test/rich-results)
@@ -94,6 +94,7 @@ Cada página sugiere un mensaje distinto, así Nathalia sabe desde dónde le esc
 
 ## Checklist de mantenimiento
 
+- Mensual: revisar si sigue recibiendo pacientes nuevos (`newPatients` en `src/config/site.ts`) y los horarios (`hours`).
 - Mensual: probar el botón de WhatsApp y los dos enlaces de ubicación.
 - Trimestral: `npm outdated`, `npm audit`, actualizar, `npm run build && npm run verify`.
 - Semestral: revisar consultas en Search Console, líneas de ayuda y Lighthouse.

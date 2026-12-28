@@ -8,6 +8,7 @@ import WhatsAppButton from '~/components/WhatsAppButton.astro';
 import Offices from '~/components/Offices.astro';
 import Faq from '~/components/Faq.astro';
 import Contact from '~/components/Contact.astro';
+import { site } from '~/config/site';
 import { axes, homeFaq, stages } from '~/lib/content';
 import { overpasses, shape, toPath } from '~/lib/thread';
 
@@ -24,7 +25,7 @@ const discs = {
 ---
 <Base
   title="Psicóloga en Alta Gracia, Córdoba y online | Lic. Nathalia Andrada"
-  description="Lic. Nathalia Andrada, psicóloga (UNC) con 11 años de experiencia. Psicoanálisis y enfoque sistémico para adultos y parejas, en Alta Gracia y online."
+  description="Lic. Nathalia Andrada, psicóloga (UNC) con 11 años de experiencia. Atiende niños, adolescentes, adultos, parejas y familias en Alta Gracia y online."
   path="/"
   faq={homeFaq}
 >
@@ -38,9 +39,10 @@ const discs = {
         <h2 id="presentacion">Un espacio de escucha y encuentro.</h2>
         <p class="lead">Soy Nathalia Andrada, Licenciada en Psicología por la Universidad Nacional de Córdoba. Hace 11 años acompaño procesos terapéuticos desde una perspectiva psicoanalítica, integrando aportes del enfoque sistémico.</p>
         <dl class="facts">
-          <div><dt>Acompaño a</dt><dd>Adultos, principalmente mujeres, y parejas</dd></div>
+          <div><dt>Acompaño a</dt><dd>{site.people}</dd></div>
           <div><dt>Presencial</dt><dd>Alta Gracia, Córdoba</dd></div>
           <div><dt>Online</dt><dd>Otras provincias y países hispanohablantes</dd></div>
+          <div><dt>Horarios</dt><dd>{site.hours.label}</dd></div>
         </dl>
         <div class="row-actions">
           <WhatsAppButton label="Comenzar un proceso terapéutico" />

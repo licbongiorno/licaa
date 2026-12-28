@@ -9,12 +9,17 @@ export const site = {
   tagline: 'Psicoanálisis y enfoque sistémico',
   university: 'Universidad Nacional de Córdoba',
 
-  /**
-   * PENDIENTE. Obligatoria para publicar: el Código de Ética del Colegio de Psicólogxs
-   * de la Provincia de Córdoba (art. 4.14) exige nombre y matrícula en toda promoción.
-   * Escribir tal como figura en la credencial, por ejemplo 'M.P. ____'.
-   */
-  license: null as string | null,
+  /** Nombre completo tal como figura en la matrícula. */
+  legalName: 'Nathalia Emilse Andrada',
+
+  /** Obligatoria en toda promoción: Código de Ética del Colegio de Psicólogxs de Córdoba, art. 4.14. */
+  license: 'Matrícula 9873' as string | null,
+
+  /** Datos confirmados por Nathalia en diciembre de 2026. */
+  people: 'Niños, adolescentes, adultos, parejas y familias',
+  hours: { label: 'Lunes a viernes, de 9 a 20 h', opens: '09:00', closes: '20:00' },
+  /** Pasar a false cuando no haya turnos para pacientes nuevos. */
+  newPatients: true as boolean,
 
   /** PENDIENTE. URL completa del perfil de Instagram. */
   instagram: null as string | null,
@@ -24,7 +29,7 @@ export const site = {
   region: 'Córdoba',
   offices: [
     { id: 'las-rosas', name: 'Consultorio Las Rosas', street: 'Las Rosas 970' },
-    { id: 'psique', name: 'Psique Salud Mental Integral', street: 'Arturo Illia 476' },
+    { id: 'psique', name: 'Psique Salud Mental Integral', street: 'Boulevard Arturo Illia 476' },
   ],
 } as const;
 
@@ -41,7 +46,7 @@ const PAGE_MESSAGES: Record<string, string> = {
   '/enfoque/': 'Hola Nathalia, estuve leyendo en tu página sobre tu manera de trabajar y quisiera consultar por un espacio de terapia. ¿Podrías contarme sobre la disponibilidad de turnos y modalidades?',
   '/maternidad-y-transformaciones/': 'Hola Nathalia, estuve leyendo tu página sobre maternidad y transformaciones y quisiera consultar por un espacio de atención. ¿Podrías contarme sobre la disponibilidad de turnos y modalidades?',
   '/pareja-y-separaciones/': 'Hola Nathalia, estuve leyendo tu página sobre pareja y vínculos y quisiera consultar por un espacio de atención. ¿Podrías contarme sobre la disponibilidad de turnos y modalidades, individual o en pareja?',
-  '/angustia-y-ansiedad/': 'Hola Nathalia, estuve leyendo tu página y quisiera consultar por un espacio individual para personas adultas. ¿Podrías contarme sobre la disponibilidad de turnos y modalidades?',
+  '/angustia-y-ansiedad/': 'Hola Nathalia, estuve leyendo tu página y quisiera consultar por un espacio de atención individual. ¿Podrías contarme sobre la disponibilidad de turnos y modalidades?',
   '/atencion/': 'Hola Nathalia, estuve viendo en tu página las modalidades de atención y quisiera consultar por la disponibilidad de turnos. ¿Podrías contarme qué opciones hay, presenciales u online?',
 };
 

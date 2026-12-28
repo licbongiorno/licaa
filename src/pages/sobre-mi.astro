@@ -21,15 +21,26 @@ import { site } from '~/config/site';
       <Portrait eager />
     </div>
   </section>
+  <section class="section tint">
+    <div class="wrap split">
+      <h2>Cómo trabajo</h2>
+      <div class="prose">
+        <p class="lead">Mi enfoque se basa en el psicoanálisis, lo que significa encontrar una nueva manera de escuchar lo que decimos, cómo lo decimos y qué lugar ocupamos en ese entramado de palabras.</p>
+        <p>Las sesiones son un dispositivo donde podés hablar de lo que te pasa con total libertad y sin juicios. Mi rol no es dar recetas ni decirte qué hacer, sino escucharte para ayudarte a encontrar el origen de tu malestar, ya sea angustia, ansiedad, vínculos difíciles u otro padecimiento, y que puedas tomar tus propias decisiones.</p>
+        <p>Acompaño procesos de niños, adolescentes, adultos y familias, de manera presencial en Alta Gracia y también de forma virtual.</p>
+      </div>
+    </div>
+  </section>
   <section class="section">
     <div class="wrap split">
       <h2>Formación y práctica</h2>
       <dl class="facts facts-wide">
+        <div><dt>Nombre</dt><dd>{site.legalName}</dd></div>
         <div><dt>Título</dt><dd>Licenciada en Psicología, {site.university}</dd></div>
-        {site.license && <div><dt>Matrícula</dt><dd>{site.license}</dd></div>}
+        {site.license && <div><dt>Matrícula</dt><dd>{site.license.replace('Matrícula ', '')}</dd></div>}
         <div><dt>Experiencia</dt><dd>11 años</dd></div>
         <div><dt>Orientación</dt><dd>Psicoanálisis y enfoque sistémico, en un abordaje integrativo</dd></div>
-        <div><dt>Población</dt><dd>Adultos, principalmente mujeres, y orientación a parejas</dd></div>
+        <div><dt>Población</dt><dd>{site.people}</dd></div>
         <div><dt>Atención</dt><dd>Presencial en Alta Gracia, Córdoba, y online</dd></div>
       </dl>
     </div>

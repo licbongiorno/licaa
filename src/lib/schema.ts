@@ -1,6 +1,6 @@
 import { site } from '~/config/site';
 
-/** Grafo JSON-LD. Solo contiene datos provistos; no hay horarios, precios ni valoraciones. */
+/** Grafo JSON-LD. Solo contiene datos provistos; no hay precios ni valoraciones. */
 export type PageKind = 'WebPage' | 'ProfilePage' | 'ContactPage';
 export interface PageMeta { title: string; description: string; path: string; crumb?: string; kind?: PageKind }
 
@@ -24,9 +24,10 @@ const person = () => ({
   '@type': 'Person',
   '@id': id('nathalia'),
   name: site.fullName,
+  alternateName: site.legalName,
   honorificPrefix: 'Lic.',
   jobTitle: 'Licenciada en Psicología',
-  description: `Psicóloga en ${site.city}, ${site.region}, con 11 años de experiencia. Trabaja desde el psicoanálisis e integra aportes del enfoque sistémico. Atiende adultos, principalmente mujeres, y parejas, de forma presencial y online.`,
+  description: `Psicóloga en ${site.city}, ${site.region}, con 11 años de experiencia. Trabaja desde el psicoanálisis e integra aportes del enfoque sistémico. Atiende niños, adolescentes, adultos, parejas y familias, de forma presencial y online.`,
   url: absolute('/sobre-mi/'),
   telephone: site.phone.e164,
   alumniOf: { '@type': 'CollegeOrUniversity', name: site.university },
@@ -39,7 +40,7 @@ const person = () => ({
   ...(site.license && { identifier: { '@type': 'PropertyValue', name: 'Matrícula profesional', value: site.license } }),
   ...(site.instagram && { sameAs: [site.instagram] }),
   knowsLanguage: 'es',
-  knowsAbout: ['Psicoanálisis', 'Enfoque sistémico', 'Maternidad y transformaciones subjetivas', 'Crisis de pareja', 'Separaciones', 'Vínculos', 'Angustia y ansiedad', 'Crisis vitales'],
+  knowsAbout: ['Psicoanálisis', 'Enfoque sistémico', 'Maternidad y transformaciones subjetivas', 'Crisis de pareja', 'Separaciones', 'Vínculos', 'Angustia y ansiedad', 'Duelos', 'Crisis vitales'],
   workLocation: site.offices.map((o) => ({ '@id': id(o.id) })),
 });
 
@@ -55,9 +56,16 @@ const practice = () => ({
   location: site.offices.map(place),
   areaServed: [{ '@type': 'City', name: `${site.city}, ${site.region}` }, { '@type': 'Country', name: 'Argentina' }],
   availableLanguage: 'es',
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: site.hours.opens,
+    closes: site.hours.closes,
+  },
   makesOffer: [
-    ['Psicoterapia individual para adultos', '/enfoque/'],
+    ['Psicoterapia individual para niños, adolescentes y adultos', '/enfoque/'],
     ['Orientación y acompañamiento a parejas', '/pareja-y-separaciones/'],
+    ['Atención a familias', '/atencion/'],
     ['Atención psicológica online', '/atencion/'],
   ].map(([name, path]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, url: absolute(path!), provider: { '@id': id('nathalia') } } })),
 });

@@ -5,10 +5,11 @@ import Offices from '~/components/Offices.astro';
 import Faq from '~/components/Faq.astro';
 import Contact from '~/components/Contact.astro';
 import { careFaq } from '~/lib/content';
+import { site } from '~/config/site';
 ---
 <Base crumb="Atención" path="/atencion/" faq={careFaq}
   title="Consultorio en Alta Gracia y terapia online | Lic. Nathalia Andrada"
-  description="Psicóloga en Alta Gracia, Córdoba: Las Rosas 970 y Psique Salud Mental Integral, Arturo Illia 476. Terapia psicológica online para Argentina y otros países.">
+  description="Psicóloga en Alta Gracia, Córdoba: Las Rosas 970 y Psique Salud Mental Integral, Bv. Arturo Illia 476. Lunes a viernes, de 9 a 20 h, y online.">
   <PageHero crumb="Atención" title="En el consultorio o desde donde estés." lead="Atiendo de forma presencial en Alta Gracia, Córdoba, y online a personas de otras provincias y países hispanohablantes." art="cadena" discs={[{ cx: 380, cy: 520, r: 200, tone: 'salvia' }, { cx: 640, cy: 520, r: 200, tone: 'arena' }]} cta="Consultar disponibilidad" />
   <section class="section">
     <div class="wrap split">
@@ -30,12 +31,15 @@ import { careFaq } from '~/lib/content';
   </section>
   <section class="section">
     <div class="wrap split">
-      <h2>Qué tipo de consultas recibo</h2>
+      <h2>A quiénes atiendo y cuándo</h2>
       <div class="prose">
-        <ul>
-          <li>Psicoterapia individual para personas adultas.</li>
-          <li>Orientación y acompañamiento a parejas.</li>
-        </ul>
+        <dl class="facts facts-wide">
+          <div><dt>Individual</dt><dd>Niños, adolescentes y adultos</dd></div>
+          <div><dt>Vincular</dt><dd>Parejas y familias</dd></div>
+          <div><dt>Horarios</dt><dd>{site.hours.label}</dd></div>
+          <div><dt>Cobertura</dt><dd>Atención particular</dd></div>
+          {site.newPatients && <div><dt>Turnos</dt><dd>Recibo pacientes nuevos</dd></div>}
+        </dl>
       </div>
     </div>
   </section>
