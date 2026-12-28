@@ -16,11 +16,24 @@
 .hero h1 { margin-block: 1rem 1.1rem; max-width: 11ch; }
 .hero-text { max-width: 34rem; font-size: clamp(1.0625rem, 1.4vw, 1.22rem); line-height: 1.62; }
 .hero-actions, .row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 1.75rem; }
-@media (min-width: 56rem) {
+@media (min-width: 40rem) and (min-height: 32.01rem) and (max-width: 55.99rem) {
+  .hero-art { left: auto; right: 4%; width: min(66vw, 48svh); max-width: 40rem; }
+}
+/* Texto y dibujo lado a lado: pantallas anchas y celulares en horizontal. */
+@media (min-width: 56rem), (min-width: 34rem) and (max-height: 32rem) {
   .hero { align-items: center; min-height: min(calc(100svh - 4.75rem), 60rem); }
   .hero-art { top: 50%; left: auto; right: max(-2vw, calc((100vw - 96rem) / 2)); width: min(56vw, 92svh, 54rem); max-width: none; translate: 0 -50%; }
-  .hero-inner { padding-block: 3rem 5rem; }
+  .hero-inner { padding-block: clamp(1rem, 5svh, 3rem) clamp(1.5rem, 8svh, 5rem); }
   .hero-copy { max-width: 50%; }
+  .hero h1 { font-size: clamp(2.1rem, min(6.2vw, 9.2svh), 5.1rem); }
+}
+@media (min-width: 34rem) and (max-height: 32rem) {
+  .hero-copy { max-width: 58%; }
+  .header-row { min-height: 3.5rem; }
+  .hero-inner { padding-top: 0.5rem; }
+  .hero h1 { max-width: 20ch; margin-block: 0.6rem; }
+  .hero-text { font-size: 1rem; line-height: 1.5; }
+  .hero-actions { margin-top: 1rem; }
 }
 
 /* Presentación */

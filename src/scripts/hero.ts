@@ -4,7 +4,7 @@
  */
 import { clamp, easeInOut, fromControls, morph, overpasses, shape, toPath, type Line, type Pt } from '~/lib/thread';
 
-const INTRO_MS = 3700;
+const INTRO_MS = 3400;
 const svg = document.querySelector<SVGSVGElement>('[data-hero-art]');
 const root = document.documentElement;
 
@@ -62,8 +62,11 @@ if (svg) {
     const opening = fromControls(
       [[-0.06, 0.56], [0.12, 0.5], [0.3, 0.6], [0.48, 0.47], [0.66, 0.57], [0.84, 0.46], [1.06, 0.53]].map(([x, y]) => at(x! * w, y! * h)),
     );
-    const size = Math.min(w * 0.82, h * 0.58) / 800;
-    const tangle = shape('enredo').map(([x, y]) => at(w / 2 + (x - 500) * size, h / 2 + (y - 500) * size));
+    // El enredo se forma en el lugar del dibujo, para no cruzarse con las palabras.
+    const tangle = shape('enredo');
+
+    // Al terminar su entrada, cada texto deja de animarse sin esperar al dibujo.
+    document.querySelector('.hero-copy')?.addEventListener('animationend', (e) => (e.target as Element).classList.add('has-entered'));
 
     let start = 0;
     let last = 0;
@@ -80,9 +83,9 @@ if (svg) {
       if (!start) { start = now; last = now; }
       elapsed += Math.min(now - last, 64) * speed;
       last = now;
-      const drawn = easeInOut(clamp(elapsed / 1500));
-      const gather = clamp((elapsed - 650) / 1450);
-      const settle = clamp((elapsed - 1700) / 2000);
+      const drawn = easeInOut(clamp(elapsed / 1000));
+      const gather = clamp((elapsed - 350) / 1250);
+      const settle = clamp((elapsed - 1400) / 2000);
       let line: Line = morph(opening, tangle, gather, 0.5);
       if (settle > 0) line = morph(line, knot, settle, 0.35);
       render(line, drawn);

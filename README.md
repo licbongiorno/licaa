@@ -67,7 +67,7 @@ src/styles/            base, componentes, portada, animación inicial
 
 ### La animación inicial
 
-Dura 3,7 segundos, se ve una vez por pestaña y se acelera si la persona toca, escribe o hace scroll. Con `prefers-reduced-motion` se muestra directamente la composición final. Para volver a verla: abrir una pestaña nueva.
+Dura 3,4 segundos (las palabras ya están completas a los 2), se ve una vez por pestaña y se acelera si la persona toca, escribe o hace scroll. Con `prefers-reduced-motion` se muestra directamente la composición final. Para volver a verla: abrir una pestaña nueva.
 
 ## Decisiones
 
